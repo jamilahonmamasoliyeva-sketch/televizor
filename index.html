@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>Ajoyib — Televizorlar olami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-line"></div>
+  <header class="header" id="home">
+    <a class="logo" href="#home" aria-label="Ajoyib bosh sahifa"><span class="logo-mark">A</span><span>AJOYIB<span class="logo-dot">.</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#home" data-i18n="home">Bosh sahifa</a>
+      <a href="#catalog" data-i18n="catalog">Katalog</a>
+      <a href="#about" data-i18n="about">Biz haqimizda</a>
+      <a href="#contact" data-i18n="contact">Aloqa</a>
+    </nav>
+    <div class="header-actions">
+      <label class="language-wrap" aria-label="Tilni tanlash">
+        <span class="globe">◎</span>
+        <select id="languageSelect">
+          <option value="uz">O‘zbek</option><option value="ru">Русский</option><option value="en">English</option><option value="ar">العربية</option>
+        </select>
+      </label>
+      <a class="cart-link" href="#catalog" title="Katalog"><span>▣</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">YANGI AVLOD TEXNOLOGIYASI</span>
+        <h1 data-i18n="heroTitle">Har bir lahza —<br><em>katta ekranda.</em></h1>
+        <p data-i18n="heroText">Uyingiz uchun zamonaviy televizorlar. Yorqin tasvir, tiniq ovoz va qulay xarid — barchasi bir joyda.</p>
+        <a class="primary-btn" href="#catalog"><span data-i18n="explore">Katalogni ko‘rish</span><b>↗</b></a>
+        <div class="hero-stats"><div><strong>20+</strong><span data-i18n="models">model</span></div><div><strong>4K</strong><span data-i18n="quality">tasvir sifati</span></div><div><strong>24/7</strong><span data-i18n="support">qo‘llab-quvvatlash</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="glow"></div>
+        <div class="hero-tv"><div class="tv-screen"><div class="screen-orb"></div><div class="screen-wave"></div><span>ULTRA HD</span></div><div class="tv-neck"></div><div class="tv-foot"></div></div>
+        <div class="float-tag tag-one">4K <small>ULTRA HD</small></div>
+        <div class="float-tag tag-two">SMART <small>TV EXPERIENCE</small></div>
+        <div class="hero-caption"><span class="live-dot"></span><span data-i18n="visual">Yangi taassurotlar shu yerdan boshlanadi</span></div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><span class="eyebrow" data-i18n="curated">SIZ UCHUN TANLANDI</span><h2 data-i18n="catalogTitle">Bizning katalog</h2></div>
+        <p data-i18n="catalogText">O‘zingizga mos ekranni tanlang.</p>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="all" data-i18n="all">Barchasi</button>
+          <button class="filter" data-filter="small">32–43″</button>
+          <button class="filter" data-filter="medium">50–55″</button>
+          <button class="filter" data-filter="large">65–85″</button>
+        </div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Qidirish..." data-i18n-placeholder="search"></label>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-icon">✦</div><div><span class="eyebrow" data-i18n="why">NEGA AJOYIB?</span><h2 data-i18n="aboutTitle">Texnologiya va qulaylik birlashgan joy.</h2><p data-i18n="aboutText">Ajoyib — televizor tanlashni oson va yoqimli qilish uchun yaratilgan namoyish do‘koni. Mahsulotlar, narxlar va rasmiylashtirish oynasi demo tarzida ishlaydi.</p></div>
+      <a href="#catalog" class="text-link" data-i18n="choose">Tanlashni boshlash ↗</a>
+    </section>
+  </main>
+
+  <footer id="contact"><a class="logo" href="#home"><span class="logo-mark">A</span><span>AJOYIB<span class="logo-dot">.</span></span></a><p data-i18n="footer">Katta ekran. Katta taassurot.</p><a href="mailto:hello@ajoyib.example">hello@ajoyib.example</a><small>© 2026 Ajoyib. <span data-i18n="rights">Barcha huquqlar himoyalangan.</span></small></footer>
+
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Yopish">×</button>
+      <span class="eyebrow" data-i18n="orderEyebrow">BUYURTMA</span><h2 id="modalTitle" data-i18n="orderTitle">Rasmiylashtirish</h2>
+      <p class="modal-product" id="modalProduct"></p>
+      <form id="orderForm">
+        <label><span data-i18n="yourName">Ism-familiya</span><input name="name" required minlength="2" placeholder="Ismingiz"></label>
+        <label><span data-i18n="phone">Telefon raqam</span><input name="phone" type="tel" required placeholder="+998 90 123 45 67"></label>
+        <label><span data-i18n="address">Manzil</span><input name="address" required placeholder="Yetkazib berish manzili"></label>
+        <button class="primary-btn submit-btn" type="submit"><span data-i18n="confirm">Buyurtmani tasdiqlash</span><b>↗</b></button>
+      </form>
+      <p class="form-note" data-i18n="demoNote">Demo: ma’lumotlar serverga yuborilmaydi.</p>
+      <div class="success-message" id="successMessage" role="status"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
